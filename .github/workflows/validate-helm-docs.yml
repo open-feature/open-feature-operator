@@ -1,10 +1,6 @@
 name: Validate Helm Docs
 on:
-  pull_request:
-    branches:
-      - 'main'
-    paths:
-      - 'chart/**'
+  workflow_call:
 defaults:
   run:
     shell: bash

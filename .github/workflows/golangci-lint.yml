@@ -1,20 +1,6 @@
 name: Lint checks
 on:
-  push:
-    branches:
-      - 'main'
-      - '[0-9]+.[1-9][0-9]*.x'
-  pull_request:
-    branches:
-      - 'main'
-      - '[0-9]+.[1-9][0-9]*.x'
-    paths:
-      - "**.go"
-      - "**/go.mod"
-      - "**/go.sum"
-      - ".golangi.yml"
-      - ".github/workflows/golangci-lint.yml"
-      - "!docs/**"
+  workflow_call:
 env:
   # renovate: datasource=github-releases depName=golangci/golangci-lint
   GOLANGCI_LINT_VERSION: "v2.11.4"

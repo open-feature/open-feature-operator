@@ -107,3 +107,26 @@ jobs:
     with:
       kind_tag: ${{ matrix.kind_tag }}
     uses: ./.github/workflows/e2e.yml
+
+  golangci-lint:
+    uses: ./.github/workflows/golangci-lint.yml
+    secrets: inherit
+
+  validate-crd-docs:
+    uses: ./.github/workflows/validate-crd-docs.yml
+    secrets: inherit
+
+  validate-helm-docs:
+    uses: ./.github/workflows/validate-helm-docs.yml
+    secrets: inherit
+
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs: [unit-test, docker-local, e2e_tests, golangci-lint, validate-crd-docs, validate-helm-docs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: open-feature/.github/actions/ci-gate@ce08d12fe76df42671d9fe1c4ef973c6f9ca71ec # main
+        with:
+          needs-json: ${{ toJSON(needs) }}
