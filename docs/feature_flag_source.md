@@ -176,12 +176,10 @@ kind: FeatureFlagSource
 metadata:
     name: feature-flag-source-sample
 spec:
-    metricsPort: 8080
+    managementPort: 8080
     port: 80
     evaluator: json
-    image: my-custom-sidecar-image
     defaultSyncProvider: file
-    tag: main
     sources:
     - source: namespace/name
       provider: kubernetes
@@ -230,8 +228,8 @@ kind: FeatureFlagSource
 metadata:
     name: config-A
 spec:
-    metricsPort: 8080
-    tag: latest
+    managementPort: 8080
+    debugLogging: false
 ```
 Config-B:
 ```
@@ -241,12 +239,12 @@ metadata:
     name: config-B
 spec:
     port: 8000
-    tag: main
+    debugLogging: true
 ```
 Results in the following configuration:
 ```
 spec:
-    metricsPort: 8080
+    managementPort: 8080
     port: 8000
-    tag: main
+    debugLogging: true
 ```
