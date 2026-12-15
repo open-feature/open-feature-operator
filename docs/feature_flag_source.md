@@ -228,7 +228,7 @@ kind: FeatureFlagSource
 metadata:
     name: config-A
 spec:
-    managementPort: 8080
+    otelCollectorUri: http://localhost:4317
     debugLogging: false
 ```
 Config-B:
@@ -244,7 +244,7 @@ spec:
 Results in the following configuration:
 ```
 spec:
-    managementPort: 8080
+    otelCollectorUri: http://localhost:4317
     port: 8000
     debugLogging: true
 ```
