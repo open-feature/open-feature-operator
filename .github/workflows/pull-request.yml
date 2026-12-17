@@ -15,7 +15,7 @@ jobs:
       pull-requests: write
 
   component-owners:
-    uses: open-feature/.github/.github/workflows/component-owners.yml@main
+    uses: open-feature/.github/.github/workflows/component-owners.yml@6402b98c67bacfb1896a1a63ed8f0ef1f8bd170c # main
     permissions:
       contents: read
       issues: write
