@@ -145,15 +145,16 @@ func TestPodMutator_containsK8sProvider(t *testing.T) {
 
 func Test_NewFeatureFlagSourceSpec(t *testing.T) {
 	env := types.EnvConfig{
-		SidecarManagementPort: 80,
-		SidecarPort:           88,
-		SidecarSocketPath:     "socket-path",
-		SidecarEvaluator:      "evaluator",
-		SidecarProviderArgs:   "arg1,arg2,arg3",
-		SidecarSyncProvider:   "kubernetes",
-		SidecarEnvVarPrefix:   "pre",
-		SidecarLogFormat:      "log",
-		SidecarProbesEnabled:  true,
+		SidecarManagementPort:   80,
+		SidecarPort:             88,
+		SidecarSocketPath:       "socket-path",
+		SidecarEvaluator:        "evaluator",
+		SidecarProviderArgs:     "arg1,arg2,arg3",
+		SidecarSyncProvider:     "kubernetes",
+		SidecarEnvVarPrefix:     "pre",
+		SidecarLogFormat:        "log",
+		SidecarProbesEnabled:    true,
+		SidecarOtelCollectorUri: "opentelemetry-agent.opentelemetry.svc.cluster.local:4317",
 	}
 
 	f := false
@@ -172,11 +173,12 @@ func Test_NewFeatureFlagSourceSpec(t *testing.T) {
 		LogFormat:           "log",
 		RolloutOnChange:     nil,
 		DebugLogging:        &f,
-		OtelCollectorUri:    "",
+		OtelCollectorUri:    "opentelemetry-agent.opentelemetry.svc.cluster.local:4317",
 		ProbesEnabled:       &tt,
 	}
 
 	require.Equal(t, expected, NewFeatureFlagSourceSpec(env))
+	require.Empty(t, NewFeatureFlagSourceSpec(types.EnvConfig{}).OtelCollectorUri)
 }
 
 func Test_shouldUseSidecar(t *testing.T) {

@@ -62,6 +62,8 @@ spec:
               value: "{{ .Values.sidecarConfiguration.logFormat }}"
             - name: SIDECAR_PROBES_ENABLED
               value: "{{ .Values.sidecarConfiguration.probesEnabled }}"
+            - name: SIDECAR_OTEL_COLLECTOR_URI
+              value: "{{ .Values.sidecarConfiguration.otelCollectorUri }}"
             - name: FLAGD_PROXY_IMAGE
               value: "{{ .Values.flagdProxyConfiguration.image.repository }}"
             - name: FLAGD_PROXY_REPLICA_COUNT

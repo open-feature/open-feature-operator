@@ -3,6 +3,7 @@ package types
 import (
 	"testing"
 
+	"github.com/kelseyhightower/envconfig"
 	"github.com/stretchr/testify/require"
 )
 
@@ -28,4 +29,15 @@ func TestEnvConfig_Validate(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestEnvConfig_SidecarOtelCollectorUri(t *testing.T) {
+	var defaults EnvConfig
+	require.NoError(t, envconfig.Process("", &defaults))
+	require.Empty(t, defaults.SidecarOtelCollectorUri)
+
+	t.Setenv("SIDECAR_OTEL_COLLECTOR_URI", "opentelemetry-agent.opentelemetry.svc.cluster.local:4317")
+	var configured EnvConfig
+	require.NoError(t, envconfig.Process("", &configured))
+	require.Equal(t, "opentelemetry-agent.opentelemetry.svc.cluster.local:4317", configured.SidecarOtelCollectorUri)
 }
