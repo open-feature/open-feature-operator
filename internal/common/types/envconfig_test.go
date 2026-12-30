@@ -32,6 +32,7 @@ func TestEnvConfig_Validate(t *testing.T) {
 }
 
 func TestEnvConfig_SidecarOtelCollectorUri(t *testing.T) {
+	t.Setenv("SIDECAR_OTEL_COLLECTOR_URI", "")
 	var defaults EnvConfig
 	require.NoError(t, envconfig.Process("", &defaults))
 	require.Empty(t, defaults.SidecarOtelCollectorUri)
