@@ -80,7 +80,7 @@ func NewFeatureFlagSourceSpec(env types.EnvConfig) *api.FeatureFlagSourceSpec {
 		LogFormat:           env.SidecarLogFormat,
 		RolloutOnChange:     nil,
 		DebugLogging:        &f,
-		OtelCollectorUri:    "",
+		OtelCollectorUri:    env.SidecarOtelCollectorUri,
 		ProbesEnabled:       &env.SidecarProbesEnabled,
 	}
 }

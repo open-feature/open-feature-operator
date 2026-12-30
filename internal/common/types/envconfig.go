@@ -35,14 +35,15 @@ type EnvConfig struct {
 	SidecarPort           int    `envconfig:"SIDECAR_PORT" default:"8013"`
 	SidecarImage          string `envconfig:"SIDECAR_IMAGE" default:"ghcr.io/open-feature/flagd"`
 	// renovate: datasource=github-tags depName=open-feature/flagd/flagd
-	SidecarTag             string `envconfig:"SIDECAR_TAG" default:"v0.16.2"`
-	SidecarImagePullPolicy string `envconfig:"SIDECAR_IMAGE_PULL_POLICY" default:"Always"`
-	SidecarSocketPath      string `envconfig:"SIDECAR_SOCKET_PATH" default:""`
-	SidecarEvaluator       string `envconfig:"SIDECAR_EVALUATOR" default:"json"`
-	SidecarProviderArgs    string `envconfig:"SIDECAR_PROVIDER_ARGS" default:""`
-	SidecarSyncProvider    string `envconfig:"SIDECAR_SYNC_PROVIDER" default:"kubernetes"`
-	SidecarLogFormat       string `envconfig:"SIDECAR_LOG_FORMAT" default:"json"`
-	SidecarProbesEnabled   bool   `envconfig:"SIDECAR_PROBES_ENABLED" default:"true"`
+	SidecarTag              string `envconfig:"SIDECAR_TAG" default:"v0.16.2"`
+	SidecarImagePullPolicy  string `envconfig:"SIDECAR_IMAGE_PULL_POLICY" default:"Always"`
+	SidecarSocketPath       string `envconfig:"SIDECAR_SOCKET_PATH" default:""`
+	SidecarEvaluator        string `envconfig:"SIDECAR_EVALUATOR" default:"json"`
+	SidecarProviderArgs     string `envconfig:"SIDECAR_PROVIDER_ARGS" default:""`
+	SidecarSyncProvider     string `envconfig:"SIDECAR_SYNC_PROVIDER" default:"kubernetes"`
+	SidecarLogFormat        string `envconfig:"SIDECAR_LOG_FORMAT" default:"json"`
+	SidecarProbesEnabled    bool   `envconfig:"SIDECAR_PROBES_ENABLED" default:"true"`
+	SidecarOtelCollectorUri string `envconfig:"SIDECAR_OTEL_COLLECTOR_URI" default:""`
 	// in-process configuration
 	InProcessPort                  int    `envconfig:"IN_PROCESS_PORT" default:"8015"`
 	InProcessSocketPath            string `envconfig:"IN_PROCESS_SOCKET_PATH" default:""`
